@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Mystery — Fine Jewellery</title>
+  <meta name="description" content="My Mystery — A luxury jewellery boutique showcasing handcrafted, timeless pieces." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --black: #0a0a0a;
+      --white: #ffffff;
+      --off-white: #f9f9f9;
+      --grey: #888888;
+      --light-grey: #e0e0e0;
+      --serif: "Cormorant Garamond", Georgia, serif;
+      --sans: "Montserrat", Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--white);
+      color: var(--black);
+      font-family: var(--sans);
+      font-weight: 300;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    a { color: inherit; text-decoration: none; }
+
+    .eyebrow {
+      font-size: 0.65rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--grey);
+      font-weight: 500;
+      margin-bottom: 1rem;
+    }
+
+    .section { padding: 7rem 8vw; }
+
+    .section-head {
+      max-width: 680px;
+      margin-bottom: 3.5rem;
+    }
+
+    .section-head h2 {
+      font-family: var(--serif);
+      font-size: clamp(2.4rem, 5vw, 4rem);
+      font-weight: 400;
+      line-height: 1.1;
+      color: var(--black);
+    }
+
+    .section-head p {
+      margin-top: 1rem;
+      color: var(--grey);
+      max-width: 520px;
+    }
+
+    /* Header */
+    .site-header {
+      position: fixed;
+      inset: 0 0 auto 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.2rem 8vw;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--light-grey);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--black);
+    }
+
+    /* If you want to use your actual logo image, uncomment the line below and delete the brand-text span */
+    /* .brand-img { height: 45px; width: auto; } */
+    
+    .brand-text {
+      font-family: var(--serif);
+      font-size: 1.8rem;
+      font-style: italic;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-text span {
+      font-family: var(--sans);
+      font-style: normal;
+      font-size: 0.9rem;
+      letter-spacing: 0.3em;
+      font-weight: 400;
+      margin-left: 8px;
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      align-items: center;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--black);
+      transition: color 0.25s ease;
+    }
+
+    .nav-links a:hover { color: var(--grey); }
+
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: 0;
+      color: var(--black);
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    /* Hero */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      position: relative;
+      padding: 7rem 8vw 4rem;
+      color: var(--white);
+      text-align: center;
+      /* Using the statement necklace as the background with a dark overlay */
+      background:
+        linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.8)),
+        url("necklace.jpg") center/cover no-repeat;
+    }
+
+    .hero-content {
+      max-width: 800px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero h1 {
+      font-family: var(--serif);
+      font-size: clamp(3rem, 8vw, 6.5rem);
+      line-height: 1.05;
+      font-weight: 400;
+      letter-spacing: -0.01em;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      font-weight: 300;
+    }
+
+    .hero p {
+      max-width: 520px;
+      margin: 1.5rem auto 2.5rem;
+      color: rgba(255, 255, 255, 0.85);
+      font-size: 0.95rem;
+      font-weight: 300;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 1rem 2.5rem;
+      border: 1px solid var(--white);
+      color: var(--white);
+      font-size: 0.65rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      transition: background 0.3s ease, color 0.3s ease;
+    }
+
+    .btn:hover {
+      background: var(--white);
+      color: var(--black);
+    }
+
+    /* Collections */
+    .collections { background: var(--white); }
+
+    .collection-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .collection-card {
+      position: relative;
+      aspect-ratio: 3 / 4;
+      overflow: hidden;
+      background: var(--off-white);
+    }
+
+    .collection-card img {
+      transition: transform 1s ease;
+    }
+
+    .collection-card:hover img {
+      transform: scale(1.05);
+    }
+
+    .card-label {
+      position: absolute;
+      inset: auto 0 0 0;
+      padding: 3rem 1.5rem 1.5rem;
+      background: linear-gradient(transparent, rgba(0, 0, 0, 0.85));
+      color: var(--white);
+    }
+
+    .card-label h3 {
+      font-family: var(--serif);
+      font-size: 1.8rem;
+      font-weight: 400;
+      font-style: italic;
+    }
+
+    .card-label p {
+      font-size: 0.6rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--light-grey);
+      margin-top: 0.25rem;
+    }
+
+    /* About */
+    .about {
+      background: var(--black);
+      color: var(--white);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+
+    .about-image {
+      aspect-ratio: 4 / 5;
+      overflow: hidden;
+    }
+
+    .about h2 { color: var(--white); }
+
+    .about p {
+      color: var(--grey);
+      margin-top: 1.2rem;
+      max-width: 500px;
+    }
+
+    .white-rule {
+      width: 64px;
+      height: 1px;
+      background: var(--white);
+      margin: 1.5rem 0;
+    }
+
+    /* Gallery */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.9rem;
+    }
+
+    .gallery-grid figure {
+      aspect-ratio: 1 / 1;
+      overflow: hidden;
+      background: var(--off-white);
+    }
+
+    .gallery-grid figure:first-child {
+      grid-column: span 2;
+      grid-row: span 2;
+      aspect-ratio: auto;
+    }
+
+    /* Quote */
+    .quote {
+      padding: 6rem 8vw;
+      background: var(--off-white);
+      text-align: center;
+    }
+
+    .quote blockquote {
+      max-width: 820px;
+      margin: 0 auto;
+      font-family: var(--serif);
+      font-size: clamp(1.6rem, 3vw, 2.6rem);
+      line-height: 1.4;
+      color: var(--black);
+      font-style: italic;
+    }
+
+    .quote cite {
+      display: block;
+      margin-top: 1.5rem;
+      font-family: var(--sans);
+      font-size: 0.65rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--grey);
+      font-style: normal;
+    }
+
+    /* Contact */
+    .contact {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      background: var(--white);
+    }
+
+    .contact h2 { color: var(--black); }
+
+    .contact-info p {
+      color: var(--grey);
+      margin-top: 1rem;
+      max-width: 420px;
+    }
+
+    .contact-details {
+      margin-top: 2rem;
+      font-size: 0.8rem;
+      letter-spacing: 0.05em;
+      color: var(--black);
+    }
+    
+    .contact-details p { margin-bottom: 0.5rem; }
+
+    form {
+      display: grid;
+      gap: 1rem;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 1rem;
+      background: transparent;
+      border: 1px solid var(--light-grey);
+      font-family: var(--sans);
+      font-size: 0.85rem;
+      color: var(--black);
+      outline: none;
+      transition: border-color 0.25s ease;
+    }
+
+    input:focus, textarea:focus {
+      border-color: var(--black);
+    }
+
+    textarea { min-height: 140px; resize: vertical; }
+
+    button.submit {
+      justify-self: start;
+      padding: 1rem 2.5rem;
+      background: var(--black);
+      color: var(--white);
+      border: 1px solid var(--black);
+      font-size: 0.65rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.3s ease, color 0.3s ease;
+    }
+
+    button.submit:hover {
+      background: var(--white);
+      color: var(--black);
+    }
+
+    footer {
+      padding: 2.5rem 8vw;
+      background: var(--black);
+      color: var(--grey);
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      font-size: 0.65rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+    }
+
+    /* Reveal animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.9s ease, transform 0.9s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .collection-grid { grid-template-columns: 1fr; }
+      .about, .contact { grid-template-columns: 1fr; gap: 3rem; }
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+      .gallery-grid figure:first-child { grid-column: span 2; grid-row: auto; aspect-ratio: 4 / 3; }
+    }
+
+    @media (max-width: 760px) {
+      .section { padding: 5rem 6vw; }
+
+      .menu-toggle { display: block; }
+
+      .nav-links {
+        position: fixed;
+        top: 65px;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        gap: 1.5rem;
+        padding: 2rem;
+        background: var(--white);
+        border-bottom: 1px solid var(--light-grey);
+        transform: translateY(-130%);
+        transition: transform 0.35s ease;
+      }
+
+      .nav-links.open { transform: translateY(0); }
+
+      .hero { min-height: 92vh; }
+      .hero h1 { font-size: clamp(2.8rem, 13vw, 4.6rem); }
+      .brand-text span { display: none; } 
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <!-- LOGO: Replace the span below with <img src="logo.png" alt="My Mystery" class="brand-img"> if you want to use your image logo -->
+    <a href="#home" class="brand">
+      <span class="brand-text">My <span>Mystery</span></span>
+    </a>
+
+    <button class="menu-toggle" aria-label="Open menu" aria-expanded="false">☰</button>
+
+    <ul class="nav-links">
+      <li><a href="#collections">Collections</a></li>
+      <li><a href="#about">Atelier</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <p class="eyebrow" style="color: var(--white); opacity: 0.8;">Fine Jewellery</p>
+        <h1>Uncover the <em>Mystery</em> of Elegance.</h1>
+        <p>Discover a curated collection of handcrafted fine jewellery. Designed for those who appreciate the beauty in things left unsaid.</p>
+        <a href="#collections" class="btn">Explore Collections</a>
+      </div>
+    </section>
+
+    <section class="section collections" id="collections">
+      <div class="section-head reveal">
+        <p class="eyebrow">The Collections</p>
+        <h2>Quietly striking. Endlessly wearable.</h2>
+        <p>Three distinct signatures, each designed to reveal a different facet of your story.</p>
+      </div>
+
+      <div class="collection-grid">
+        <article class="collection-card reveal">
+          <img src="heart.jpg" alt="Red heart hoop earrings">
+          <div class="card-label">
+            <h3>The Romantic</h3>
+            <p>Vibrant enamel & gold</p>
+          </div>
+        </article>
+
+        <article class="collection-card reveal">
+          <img src="bird.jpg" alt="Silver bird drop earrings">
+          <div class="card-label">
+            <h3>The Avian</h3>
+            <p>Intricate crystal details</p>
+          </div>
+        </article>
+
+        <article class="collection-card reveal">
+          <img src="butterfly.jpg" alt="Silver butterfly stud earrings">
+          <div class="card-label">
+            <h3>The Ethereal</h3>
+            <p>Delicate everyday sparkle</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section about" id="about">
+      <div class="about-image reveal">
+        <img src="bluerose.jpg" alt="Blue rose square stud earrings">
+      </div>
+
+      <div class="reveal">
+        <p class="eyebrow" style="color: var(--grey);">The Atelier</p>
+        <h2>Made slowly. Chosen carefully.</h2>
+        <div class="white-rule"></div>
+        <p>Every piece begins as a sketch and passes through the hands of artisans who understand restraint. We work with fine metals, carefully selected stones, and a belief that true luxury never needs to shout.</p>
+        <p>My Mystery is designed for weddings, milestones, and everyday rituals — pieces that feel incredibly special, yet effortlessly yours.</p>
+      </div>
+    </section>
+
+    <section class="section" id="gallery">
+      <div class="section-head reveal">
+        <p class="eyebrow">The Gallery</p>
+        <h2>Details worth pausing for.</h2>
+      </div>
+
+      <div class="gallery-grid">
+        <!-- The first image spans 2 columns and 2 rows -->
+        <figure class="reveal"><img src="necklace.jpg" alt="Silver rhinestone statement necklace"></figure>
+        <figure class="reveal"><img src="flower.jpg" alt="Pink flower hoop earrings"></figure>
+        <figure class="reveal"><img src="green.jpg" alt="Emerald green stone earrings"></figure>
+        <figure class="reveal"><img src="heart.jpg" alt="Red heart hoop earrings"></figure>
+        <figure class="reveal"><img src="butterfly.jpg" alt="Silver butterfly earrings"></figure>
+      </div>
+    </section>
+
+    <section class="quote">
+      <blockquote class="reveal">
+        “Jewellery should tell a story. The best ones leave a little room for mystery.”
+        <cite>— My Mystery</cite>
+      </blockquote>
+    </section>
+
+    <section class="section contact" id="contact">
+      <div class="contact-info reveal">
+        <p class="eyebrow">Private Appointments</p>
+        <h2>Let’s create something unforgettable.</h2>
+        <p>Book a consultation for bridal jewellery, custom design, or a private viewing of the collection.</p>
+
+        <div class="contact-details">
+          <!-- CHANGE THESE TO YOUR ACTUAL DETAILS -->
+          <p>hello@mymystery.com</p>
+          <p>+91 00000 00000</p>
+          <p>By appointment only</p>
+        </div>
+      </div>
+
+      <!-- IMPORTANT: Replace "your-id" with your actual Formspree ID to make the form work -->
+      <form class="reveal" action="https://formspree.io/f/your-id" method="POST">
+        <input type="text" name="name" placeholder="Your name" required>
+        <input type="email" name="email" placeholder="Email address" required>
+        <input type="text" name="phone" placeholder="Phone number">
+        <textarea name="message" placeholder="Tell us what you’re looking for" required></textarea>
+        <button type="submit" class="submit">Request Appointment</button>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <span>© <span id="year"></span> My Mystery</span>
+    <span>Fine jewellery · Handcrafted</span>
+  </footer>
+
+  <script>
+    const menuToggle = document.querySelector(".menu-toggle");
+    const navLinks = document.querySelector(".nav-links");
+
+    menuToggle.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded", isOpen);
+    });
+
+    navLinks.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+      });
+    });
+
+    const reveals = document.querySelectorAll(".reveal");
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
+
+    reveals.forEach((el) => observer.observe(el));
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
