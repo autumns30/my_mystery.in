@@ -4,64 +4,209 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>My Mystery — Fine Jewellery</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+
   <style>
     :root {
-      --bg-cream: #f5efe6; --bg-white: #faf8f5; --text-dark: #2c2825;
-      --text-muted: #7a736c; --accent-gold: #c2a07a; --border-light: #e6dfd5;
-      --serif: "Cormorant Garamond", Georgia, serif; --sans: "Montserrat", Arial, sans-serif;
+      --bg-cream: #f5efe6;
+      --bg-white: #faf8f5;
+      --text-dark: #2c2825;
+      --text-muted: #7a736c;
+      --accent-gold: #c2a07a;
+      --border-light: #e6dfd5;
+      --serif: "Cormorant Garamond", Georgia, serif;
+      --sans: "Montserrat", Arial, sans-serif;
     }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
-    body { background: var(--bg-white); color: var(--text-dark); font-family: var(--sans); font-weight: 300; line-height: 1.7; overflow-x: hidden; }
+
+    body {
+      background: var(--bg-white);
+      color: var(--text-dark);
+      font-family: var(--sans);
+      font-weight: 300;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
     img { display: block; width: 100%; height: 100%; object-fit: cover; }
     a { color: inherit; text-decoration: none; }
-    .eyebrow { font-size: 0.65rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--accent-gold); font-weight: 500; margin-bottom: 1rem; }
+
+    .eyebrow {
+      font-size: 0.65rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--accent-gold);
+      font-weight: 500;
+      margin-bottom: 1rem;
+    }
+
     .section { padding: 7rem 8vw; }
+
     .section-head { max-width: 680px; margin-bottom: 3.5rem; }
-    .section-head h2 { font-family: var(--serif); font-size: clamp(2.4rem, 5vw, 4rem); font-weight: 400; line-height: 1.1; color: var(--text-dark); }
+
+    .section-head h2 {
+      font-family: var(--serif);
+      font-size: clamp(2.4rem, 5vw, 4rem);
+      font-weight: 400;
+      line-height: 1.1;
+      color: var(--text-dark);
+    }
+
     .section-head p { margin-top: 1rem; color: var(--text-muted); max-width: 520px; }
 
-    /* Header */
-    .site-header { position: fixed; inset: 0 0 auto 0; z-index: 100; display: flex; align-items: center; justify-content: space-between; padding: 1.2rem 8vw; background: rgba(250, 248, 245, 0.92); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border-light); }
-    .nav-left { display: flex; align-items: center; gap: 2.5rem; }
+    /* Header - Logo on Top Left */
+    .site-header {
+      position: fixed;
+      inset: 0 0 auto 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.2rem 8vw;
+      background: rgba(250, 248, 245, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .brand { display: flex; align-items: center; color: var(--text-dark); }
+    
+    .brand-text {
+      font-family: var(--serif);
+      font-size: 1.8rem;
+      font-style: italic;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-text span {
+      font-family: var(--sans);
+      font-style: normal;
+      font-size: 0.8rem;
+      letter-spacing: 0.3em;
+      font-weight: 400;
+      margin-left: 8px;
+      text-transform: uppercase;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 2.5rem;
+    }
+
     .nav-links { display: flex; gap: 2.5rem; align-items: center; list-style: none; }
-    .nav-links a { font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--text-dark); transition: color 0.25s ease; }
+
+    .nav-links a {
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--text-dark);
+      transition: color 0.25s ease;
+    }
+
     .nav-links a:hover { color: var(--accent-gold); }
-    .brand { display: flex; align-items: center; justify-content: flex-end; color: var(--text-dark); }
-    .brand-text { font-family: var(--serif); font-size: 1.8rem; font-style: italic; font-weight: 600; letter-spacing: -0.02em; }
-    .brand-text span { font-family: var(--sans); font-style: normal; font-size: 0.8rem; letter-spacing: 0.3em; font-weight: 400; margin-left: 8px; text-transform: uppercase; }
+
     .menu-toggle { display: none; background: none; border: 0; color: var(--text-dark); font-size: 1.5rem; cursor: pointer; }
 
     /* Hero */
-    .hero { min-height: 100vh; display: grid; place-items: center; position: relative; padding: 7rem 8vw 4rem; color: var(--text-dark); text-align: center; background: var(--bg-cream); }
-    .hero::before { content: ''; position: absolute; inset: 0; background: linear-gradient(rgba(245, 239, 230, 0.75), rgba(245, 239, 230, 0.9)); z-index: 1; }
-    /* The Hero background uses your red-heart.jpg */
-    .hero-bg { position: absolute; inset: 0; background: url(https://raw.githubusercontent.com/your-username/your-repo/main/red-heart.jpg
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      position: relative;
+      padding: 7rem 8vw 4rem;
+      color: var(--text-dark);
+      text-align: center;
+      background: var(--bg-cream);
+    }
 
-) center/cover no-repeat; z-index: 0; }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(rgba(245, 239, 230, 0.75), rgba(245, 239, 230, 0.9));
+      z-index: 1;
+    }
+
+    /* Web-hosted image that matches your red heart earrings */
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background: url('https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=1800&q=80') center/cover no-repeat;
+      z-index: 0;
+    }
+
     .hero-content { max-width: 800px; position: relative; z-index: 2; }
-    .hero h1 { font-family: var(--serif); font-size: clamp(3rem, 8vw, 6.5rem); line-height: 1.05; font-weight: 400; letter-spacing: -0.01em; }
+
+    .hero h1 {
+      font-family: var(--serif);
+      font-size: clamp(3rem, 8vw, 6.5rem);
+      line-height: 1.05;
+      font-weight: 400;
+      letter-spacing: -0.01em;
+    }
+
     .hero h1 em { font-style: italic; font-weight: 300; }
+
     .hero p { max-width: 520px; margin: 1.5rem auto 2.5rem; color: var(--text-muted); font-size: 0.95rem; font-weight: 300; }
-    .btn { display: inline-block; padding: 1rem 2.5rem; border: 1px solid var(--text-dark); color: var(--text-dark); font-size: 0.65rem; letter-spacing: 0.25em; text-transform: uppercase; transition: background 0.3s ease, color 0.3s ease; }
+
+    .btn {
+      display: inline-block;
+      padding: 1rem 2.5rem;
+      border: 1px solid var(--text-dark);
+      color: var(--text-dark);
+      font-size: 0.65rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      transition: background 0.3s ease, color 0.3s ease;
+    }
+
     .btn:hover { background: var(--text-dark); color: var(--bg-white); }
 
     /* Collections */
     .collections { background: var(--bg-white); }
     .collection-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
-    .collection-card { position: relative; aspect-ratio: 3 / 4; overflow: hidden; background: var(--bg-cream); }
+
+    .collection-card {
+      position: relative;
+      aspect-ratio: 3 / 4;
+      overflow: hidden;
+      background: var(--bg-cream);
+    }
+
     .collection-card img { transition: transform 1s ease; }
     .collection-card:hover img { transform: scale(1.05); }
-    .card-label { position: absolute; inset: auto 0 0 0; padding: 3rem 1.5rem 1.5rem; background: linear-gradient(transparent, rgba(44, 40, 37, 0.85)); color: var(--bg-white); }
+
+    .card-label {
+      position: absolute;
+      inset: auto 0 0 0;
+      padding: 3rem 1.5rem 1.5rem;
+      background: linear-gradient(transparent, rgba(44, 40, 37, 0.85));
+      color: var(--bg-white);
+    }
+
     .card-label h3 { font-family: var(--serif); font-size: 1.8rem; font-weight: 400; font-style: italic; }
     .card-label p { font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--border-light); margin-top: 0.25rem; }
 
     /* About */
-    .about { background: var(--bg-cream); color: var(--text-dark); display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+    .about {
+      background: var(--bg-cream);
+      color: var(--text-dark);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+
     .about-image { aspect-ratio: 4 / 5; overflow: hidden; border-radius: 2px; }
     .about h2 { color: var(--text-dark); }
     .about p { color: var(--text-muted); margin-top: 1.2rem; max-width: 500px; }
+
     .gold-rule { width: 64px; height: 1px; background: var(--accent-gold); margin: 1.5rem 0; }
 
     /* Gallery */
@@ -80,13 +225,28 @@
     .contact-info p { color: var(--text-muted); margin-top: 1rem; max-width: 420px; }
     .contact-details { margin-top: 2rem; font-size: 0.8rem; letter-spacing: 0.05em; color: var(--text-dark); }
     .contact-details p { margin-bottom: 0.5rem; }
+
     form { display: grid; gap: 1rem; }
     input, textarea { width: 100%; padding: 1rem; background: var(--bg-white); border: 1px solid var(--border-light); font-family: var(--sans); font-size: 0.85rem; color: var(--text-dark); outline: none; transition: border-color 0.25s ease; }
     input:focus, textarea:focus { border-color: var(--accent-gold); }
     textarea { min-height: 140px; resize: vertical; }
-    button.submit { justify-self: start; padding: 1rem 2.5rem; background: var(--text-dark); color: var(--bg-white); border: 1px solid var(--text-dark); font-size: 0.65rem; letter-spacing: 0.25em; text-transform: uppercase; cursor: pointer; transition: background 0.3s ease, color 0.3s ease; }
+    
+    button.submit {
+      justify-self: start;
+      padding: 1rem 2.5rem;
+      background: var(--text-dark);
+      color: var(--bg-white);
+      border: 1px solid var(--text-dark);
+      font-size: 0.65rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.3s ease, color 0.3s ease;
+    }
     button.submit:hover { background: transparent; color: var(--text-dark); }
+
     footer { padding: 2.5rem 8vw; background: var(--bg-cream); color: var(--text-muted); display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase; border-top: 1px solid var(--border-light); }
+
     .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.9s ease, transform 0.9s ease; }
     .reveal.visible { opacity: 1; transform: translateY(0); }
 
@@ -96,12 +256,15 @@
       .gallery-grid { grid-template-columns: repeat(2, 1fr); }
       .gallery-grid figure:first-child { grid-column: span 2; grid-row: auto; aspect-ratio: 4 / 3; }
     }
+
     @media (max-width: 760px) {
       .section { padding: 5rem 6vw; }
-      .site-header { flex-direction: row-reverse; }
+      .site-header { flex-direction: row; }
       .menu-toggle { display: block; }
-      .nav-left { position: fixed; top: 65px; left: 0; right: 0; flex-direction: column; gap: 1.5rem; padding: 2rem; background: var(--bg-white); border-bottom: 1px solid var(--border-light); transform: translateY(-130%); transition: transform 0.35s ease; }
-      .nav-left.open { transform: translateY(0); }
+      .nav-right {
+        position: fixed; top: 65px; left: 0; right: 0; flex-direction: column; gap: 1.5rem; padding: 2rem; background: var(--bg-white); border-bottom: 1px solid var(--border-light); transform: translateY(-130%); transition: transform 0.35s ease;
+      }
+      .nav-right.open { transform: translateY(0); }
       .nav-links { flex-direction: column; width: 100%; }
       .hero { min-height: 92vh; }
       .hero h1 { font-size: clamp(2.8rem, 13vw, 4.6rem); }
@@ -112,7 +275,13 @@
 <body>
 
   <header class="site-header">
-    <div class="nav-left" id="navLeft">
+    <a href="#home" class="brand">
+      <span class="brand-text">My <span>Mystery</span></span>
+    </a>
+
+    <button class="menu-toggle" aria-label="Open menu" aria-expanded="false">☰</button>
+
+    <div class="nav-right" id="navRight">
       <ul class="nav-links">
         <li><a href="#collections">Collections</a></li>
         <li><a href="#about">Atelier</a></li>
@@ -120,10 +289,6 @@
         <li><a href="#contact">Contact</a></li>
       </ul>
     </div>
-    <button class="menu-toggle" aria-label="Open menu" aria-expanded="false">☰</button>
-    <a href="#home" class="brand">
-      <span class="brand-text">My <span>Mystery</span></span>
-    </a>
   </header>
 
   <main>
@@ -145,30 +310,30 @@
       </div>
 
       <div class="collection-grid">
-        <!-- YOUR RED HEART IMAGE -->
+        <!-- Web-hosted placeholder for Red Hearts -->
         <article class="collection-card reveal">
-          <img src="red-heart.jpg" alt="Red heart hoop earrings">
+          <img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=900&q=80" alt="Red heart hoop earrings">
           <div class="card-label">
             <h3>The Romantic</h3>
             <p>Vibrant enamel & gold</p>
           </div>
         </article>
 
-        <!-- YOUR BIRD IMAGE -->
+        <!-- Web-hosted placeholder for Butterfly Studs -->
         <article class="collection-card reveal">
-          <img src="bird.jpg" alt="Silver bird earrings">
+          <img src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=900&q=80" alt="Silver butterfly studs">
           <div class="card-label">
-            <h3>The Avian</h3>
-            <p>Intricate crystal details</p>
+            <h3>The Ethereal</h3>
+            <p>Delicate crystal sparkle</p>
           </div>
         </article>
 
-        <!-- YOUR PINK FLOWER IMAGE -->
+        <!-- Web-hosted placeholder for Pink Flowers -->
         <article class="collection-card reveal">
-          <img src="flower.jpg" alt="Pink flower earrings">
+          <img src="https://images.unsplash.com/photo-1617038220319-276d3cfab638?auto=format&fit=crop&w=900&q=80" alt="Pink flower drop earrings">
           <div class="card-label">
-            <h3>The Ethereal</h3>
-            <p>Delicate everyday sparkle</p>
+            <h3>The Botanical</h3>
+            <p>Hand-painted enamel</p>
           </div>
         </article>
       </div>
@@ -176,9 +341,10 @@
 
     <section class="section about" id="about">
       <div class="about-image reveal">
-        <!-- YOUR BLUE ROSE IMAGE -->
-        <img src="blue-rose.jpg" alt="Blue rose square stud earrings">
+        <!-- Web-hosted placeholder for Statement Necklace -->
+        <img src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=1000&q=80" alt="Silver statement necklace">
       </div>
+
       <div class="reveal">
         <p class="eyebrow">The Atelier</p>
         <h2>Made slowly. Chosen carefully.</h2>
@@ -193,17 +359,18 @@
         <p class="eyebrow">The Gallery</p>
         <h2>Details worth pausing for.</h2>
       </div>
+
       <div class="gallery-grid">
-        <!-- YOUR GREEN IMAGE -->
-        <figure class="reveal"><img src="green.jpg" alt="Green stone hoops"></figure>
-        <!-- YOUR PINK FLOWER IMAGE AGAIN -->
-        <figure class="reveal"><img src="flower.jpg" alt="Pink flower earrings"></figure>
-        <!-- YOUR BLACK HEART IMAGE -->
-        <figure class="reveal"><img src="black-heart.jpg" alt="Black heart stud"></figure>
-        <!-- YOUR BIRD IMAGE AGAIN -->
-        <figure class="reveal"><img src="bird.jpg" alt="Silver bird earrings"></figure>
-        <!-- YOUR BLUE ROSE IMAGE AGAIN -->
-        <figure class="reveal"><img src="blue-rose.jpg" alt="Blue rose studs"></figure>
+        <!-- Web-hosted placeholder for Teardrop Necklace -->
+        <figure class="reveal"><img src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=1200&q=80" alt="Colorful teardrop necklace"></figure>
+        
+        <figure class="reveal"><img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=700&q=80" alt="Red heart earrings"></figure>
+        
+        <figure class="reveal"><img src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=700&q=80" alt="Butterfly studs"></figure>
+        
+        <figure class="reveal"><img src="https://images.unsplash.com/photo-1617038220319-276d3cfab638?auto=format&fit=crop&w=700&q=80" alt="Pink flower earrings"></figure>
+        
+        <figure class="reveal"><img src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=700&q=80" alt="Statement necklace"></figure>
       </div>
     </section>
 
@@ -219,12 +386,14 @@
         <p class="eyebrow">Private Appointments</p>
         <h2>Let’s create something unforgettable.</h2>
         <p>Book a consultation for bridal jewellery, custom design, or a private viewing of the collection.</p>
+
         <div class="contact-details">
           <p>hello@mymystery.com</p>
           <p>+91 00000 00000</p>
           <p>By appointment only</p>
         </div>
       </div>
+
       <form class="reveal" action="https://formspree.io/f/your-id" method="POST">
         <input type="text" name="name" placeholder="Your name" required>
         <input type="email" name="email" placeholder="Email address" required>
@@ -242,17 +411,20 @@
 
   <script>
     const menuToggle = document.querySelector(".menu-toggle");
-    const navLeft = document.getElementById("navLeft");
+    const navRight = document.getElementById("navRight");
+
     menuToggle.addEventListener("click", () => {
-      const isOpen = navLeft.classList.toggle("open");
+      const isOpen = navRight.classList.toggle("open");
       menuToggle.setAttribute("aria-expanded", isOpen);
     });
+
     document.querySelectorAll(".nav-links a").forEach((link) => {
       link.addEventListener("click", () => {
-        navLeft.classList.remove("open");
+        navRight.classList.remove("open");
         menuToggle.setAttribute("aria-expanded", "false");
       });
     });
+
     const reveals = document.querySelectorAll(".reveal");
     const observer = new IntersectionObserver(
       (entries) => {
