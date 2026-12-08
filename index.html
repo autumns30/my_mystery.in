@@ -73,22 +73,15 @@
       border-bottom: 1px solid var(--border-light);
     }
 
-    /* Brand Container */
-    .brand { 
-      display: flex; 
-      align-items: center; 
-      gap: 12px; /* Space between logo and text */
-      color: var(--text-dark); 
-    }
-
-    /* NEW: The Circular Logo */
+    .brand { display: flex; align-items: center; gap: 12px; color: var(--text-dark); }
+    
     .brand-logo {
       width: 45px;
       height: 45px;
       border-radius: 50%;
       object-fit: cover;
       border: 1px solid var(--border-light);
-      background: var(--white);
+      background: #fff;
     }
     
     .brand-text {
@@ -109,12 +102,7 @@
       text-transform: uppercase;
     }
 
-    .nav-right {
-      display: flex;
-      align-items: center;
-      gap: 2.5rem;
-    }
-
+    .nav-right { display: flex; align-items: center; gap: 2.5rem; }
     .nav-links { display: flex; gap: 2.5rem; align-items: center; list-style: none; }
 
     .nav-links a {
@@ -126,7 +114,6 @@
     }
 
     .nav-links a:hover { color: var(--accent-gold); }
-
     .menu-toggle { display: none; background: none; border: 0; color: var(--text-dark); font-size: 1.5rem; cursor: pointer; }
 
     /* Hero */
@@ -149,12 +136,15 @@
       z-index: 1;
     }
 
-    /* Web-hosted image for preview */
+    /* HERO BACKGROUND IMAGE */
     .hero-bg {
       position: absolute;
       inset: 0;
-      background: url('https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=1800&q=80') center/cover no-repeat;
       z-index: 0;
+      background-size: cover;
+      background-position: center;
+      /* PASTE YOUR RED HEART LINK INSIDE THE url() BELOW */
+      background-image: url('https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=1800&q=80');
     }
 
     .hero-content { max-width: 800px; position: relative; z-index: 2; }
@@ -168,7 +158,6 @@
     }
 
     .hero h1 em { font-style: italic; font-weight: 300; }
-
     .hero p { max-width: 520px; margin: 1.5rem auto 2.5rem; color: var(--text-muted); font-size: 0.95rem; font-weight: 300; }
 
     .btn {
@@ -181,7 +170,6 @@
       text-transform: uppercase;
       transition: background 0.3s ease, color 0.3s ease;
     }
-
     .btn:hover { background: var(--text-dark); color: var(--bg-white); }
 
     /* Collections */
@@ -222,7 +210,6 @@
     .about-image { aspect-ratio: 4 / 5; overflow: hidden; border-radius: 2px; }
     .about h2 { color: var(--text-dark); }
     .about p { color: var(--text-muted); margin-top: 1.2rem; max-width: 500px; }
-
     .gold-rule { width: 64px; height: 1px; background: var(--accent-gold); margin: 1.5rem 0; }
 
     /* Gallery */
@@ -293,11 +280,8 @@
 
   <header class="site-header">
     <a href="#home" class="brand">
-      <!-- ⬇️ THIS IS YOUR LOGO ⬇️ -->
-      <!-- If you want to use your exact logo, save it in the same folder as "logo.png" -->
-      <!-- OR paste your GitHub Raw link inside the src="" below -->
-      <img src="logo.png" <img src="https://raw.githubusercontent.com/..." class="brand-logo">
-      
+      <!-- ⬇️ PASTE LOGO LINK HERE ⬇️ -->
+      <img src="https://images.unsplash.com/photo-1617038220319-276d3cfab638?auto=format&fit=crop&w=100&q=80" alt="My Mystery Logo" class="brand-logo">
       <span class="brand-text">My <span>Mystery</span></span>
     </a>
 
@@ -332,8 +316,8 @@
       </div>
 
       <div class="collection-grid">
-        <!-- Web-hosted placeholders for preview -->
         <article class="collection-card reveal">
+          <!-- ⬇️ PASTE RED HEART LINK HERE ⬇️ -->
           <img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=900&q=80" alt="Red heart hoop earrings">
           <div class="card-label">
             <h3>The Romantic</h3>
@@ -342,6 +326,7 @@
         </article>
 
         <article class="collection-card reveal">
+          <!-- ⬇️ PASTE BUTTERFLY LINK HERE ⬇️ -->
           <img src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=900&q=80" alt="Silver butterfly studs">
           <div class="card-label">
             <h3>The Ethereal</h3>
@@ -350,6 +335,7 @@
         </article>
 
         <article class="collection-card reveal">
+          <!-- ⬇️ PASTE FLOWER LINK HERE ⬇️ -->
           <img src="https://images.unsplash.com/photo-1617038220319-276d3cfab638?auto=format&fit=crop&w=900&q=80" alt="Pink flower drop earrings">
           <div class="card-label">
             <h3>The Botanical</h3>
@@ -361,6 +347,7 @@
 
     <section class="section about" id="about">
       <div class="about-image reveal">
+        <!-- ⬇️ PASTE STATEMENT NECKLACE LINK HERE ⬇️ -->
         <img src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=1000&q=80" alt="Silver statement necklace">
       </div>
 
@@ -380,10 +367,19 @@
       </div>
 
       <div class="gallery-grid">
+        <!-- ⬇️ PASTE TEARDROP NECKLACE LINK HERE ⬇️ -->
         <figure class="reveal"><img src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=1200&q=80" alt="Colorful teardrop necklace"></figure>
+        
+        <!-- ⬇️ PASTE RED HEART LINK HERE ⬇️ -->
         <figure class="reveal"><img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=700&q=80" alt="Red heart earrings"></figure>
+        
+        <!-- ⬇️ PASTE BUTTERFLY LINK HERE ⬇️ -->
         <figure class="reveal"><img src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=700&q=80" alt="Butterfly studs"></figure>
+        
+        <!-- ⬇️ PASTE FLOWER LINK HERE ⬇️ -->
         <figure class="reveal"><img src="https://images.unsplash.com/photo-1617038220319-276d3cfab638?auto=format&fit=crop&w=700&q=80" alt="Pink flower earrings"></figure>
+        
+        <!-- ⬇️ PASTE STATEMENT NECKLACE LINK HERE ⬇️ -->
         <figure class="reveal"><img src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=700&q=80" alt="Statement necklace"></figure>
       </div>
     </section>
@@ -451,7 +447,7 @@
       },
       { threshold: 0.12 }
     );
-    reveals.forEach((el) => observer.observe(el));
+    reveals.forEach(el => observer.observe(el));
     document.getElementById("year").textContent = new Date().getFullYear();
   </script>
 </body>
